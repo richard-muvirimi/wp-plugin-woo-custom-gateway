@@ -361,6 +361,11 @@ class Admin extends BaseController
      */
     public function showAdminNotices(): void
     {
+        // Only people who can act on these notices should see them (the actions are site wide).
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
         /**
          * Request Rating
          */

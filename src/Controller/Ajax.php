@@ -41,7 +41,7 @@ class Ajax extends BaseController
     public function ajaxDoRate(): void
     {
 
-        if (check_ajax_referer(Functions::get_plugin_slug('-rate-enable'), '_ajax_nonce', false) !== false) {
+        if (current_user_can('manage_options') && check_ajax_referer(Functions::get_plugin_slug('-rate-enable'), '_ajax_nonce', false) !== false) {
 
             // remind again in three months
             set_transient(Functions::get_plugin_slug('-rate'), true, YEAR_IN_SECONDS / 2);
@@ -67,7 +67,7 @@ class Ajax extends BaseController
     public function ajaxDoRemindRate(): void
     {
 
-        if (check_ajax_referer(Functions::get_plugin_slug('-rate-remind'), '_ajax_nonce', false) !== false) {
+        if (current_user_can('manage_options') && check_ajax_referer(Functions::get_plugin_slug('-rate-remind'), '_ajax_nonce', false) !== false) {
 
             // remind after a week
             set_transient(Functions::get_plugin_slug('-rate'), true, WEEK_IN_SECONDS);
@@ -92,7 +92,7 @@ class Ajax extends BaseController
      */
     public function ajaxDoCancelRate(): void
     {
-        if (check_ajax_referer(Functions::get_plugin_slug('-rate-cancel'), '_ajax_nonce', false) !== false) {
+        if (current_user_can('manage_options') && check_ajax_referer(Functions::get_plugin_slug('-rate-cancel'), '_ajax_nonce', false) !== false) {
 
             set_transient(Functions::get_plugin_slug('-rate'), true, YEAR_IN_SECONDS);
 
@@ -117,7 +117,7 @@ class Ajax extends BaseController
     public function ajaxDoAnalytics(): void
     {
 
-        if (check_ajax_referer(Functions::get_plugin_slug('-analytics-enable'), '_ajax_nonce', false) !== false) {
+        if (current_user_can('manage_options') && check_ajax_referer(Functions::get_plugin_slug('-analytics-enable'), '_ajax_nonce', false) !== false) {
 
             // remind again in three months
             set_transient(Functions::get_plugin_slug('-analytics'), true, YEAR_IN_SECONDS / 2);
@@ -143,7 +143,7 @@ class Ajax extends BaseController
     public function ajaxDoRemindAnalytics(): void
     {
 
-        if (check_ajax_referer(Functions::get_plugin_slug('-analytics-remind'), '_ajax_nonce', false) !== false) {
+        if (current_user_can('manage_options') && check_ajax_referer(Functions::get_plugin_slug('-analytics-remind'), '_ajax_nonce', false) !== false) {
 
             // remind after a week
             set_transient(Functions::get_plugin_slug('-analytics'), true, WEEK_IN_SECONDS);
@@ -168,7 +168,7 @@ class Ajax extends BaseController
      */
     public function ajaxDoCancelAnalytics(): void
     {
-        if (check_ajax_referer(Functions::get_plugin_slug('-analytics-cancel'), '_ajax_nonce', false) !== false) {
+        if (current_user_can('manage_options') && check_ajax_referer(Functions::get_plugin_slug('-analytics-cancel'), '_ajax_nonce', false) !== false) {
 
             set_transient(Functions::get_plugin_slug('-analytics'), true, YEAR_IN_SECONDS);
 
