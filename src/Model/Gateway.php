@@ -278,7 +278,8 @@ class Gateway extends WC_Payment_Gateway
                 $endpoint = 'https://' . $endpoint;
             }
 
-            $response = wp_remote_get($endpoint);
+            // Safe variant rejects internal/loopback hosts (also on redirects), short timeout so checkout is not held up.
+            $response = wp_safe_remote_get($endpoint, array('timeout' => 5, 'redirection' => 2));
 
             if (!is_wp_error($response)) {
                 $order->add_order_note(sprintf(__('Failed to ping %s', $endpoint), Functions::get_plugin_slug()));
