@@ -192,10 +192,22 @@ class Functions
      */
     public static function save_payment_note_to_order(WC_Order $order, string $note): void
     {
-        $note = sanitize_textarea_field($note);
-        
+        // Already stripped of tags by sanitize_textarea_field and escaped by WooCommerce on output.
+        $note = trim(sanitize_textarea_field($note));
+
+        /**
+         * Filter the maximum length of a customer supplied payment note.
+         *
+         * @since 1.6.7
+         */
+        $max_length = (int) apply_filters(self::get_plugin_slug('-max-note-length'), 1000);
+
+        if ($max_length > 0) {
+            $note = function_exists('mb_substr') ? mb_substr($note, 0, $max_length) : substr($note, 0, $max_length);
+        }
+
         if (!empty($note)) {
-            $order->add_order_note(esc_html($note), 1, true);
+            $order->add_order_note($note, 1, true);
         }
     }
 
