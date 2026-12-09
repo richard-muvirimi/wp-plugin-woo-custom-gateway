@@ -191,7 +191,8 @@ class Admin extends BaseController
             __('Custom Payment Gateways', Functions::get_plugin_slug()),
             'manage_options',
             Functions::get_plugin_slug(),
-            "",
+            // Never leave the top level page empty, WordPress shows "Cannot load ..." when it has no callback.
+            [$this, 'renderAboutPage'],
             Template::get_file_base64(Template::get_image_path('logo.svg'), "data:image/svg+xml;base64,"),
             59 // Right below WooCommerce
         );
