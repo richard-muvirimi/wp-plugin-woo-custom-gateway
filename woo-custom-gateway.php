@@ -16,7 +16,7 @@
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
  * WC requires at least: 3.0.0
- * WC tested up to:   10.5
+ * WC tested up to:   11.3
  *
  * @package WooCustomGateway
  *
