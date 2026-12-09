@@ -337,10 +337,13 @@ class Admin extends BaseController
                 if ($nonce && wp_verify_nonce($nonce, Functions::get_plugin_slug())) {
 
                     if (isset($_POST['woo-cg-description'])) {
-                        $description = sanitize_text_field(filter_input(INPUT_POST, 'woo-cg-description'));
+                        $description = sanitize_text_field((string) filter_input(INPUT_POST, 'woo-cg-description'));
 
-                        if ($description) {
+                        if ($description !== '') {
                             update_post_meta($post_id, 'woocg-desciption', $description); // ignore typo
+                        } else {
+                            // allow the description to be cleared
+                            delete_post_meta($post_id, 'woocg-desciption'); // ignore typo
                         }
 
                         Logger::logEvent("save_payment_gateway");
