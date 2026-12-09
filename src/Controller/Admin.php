@@ -189,10 +189,11 @@ class Admin extends BaseController
         add_menu_page(
             __('Custom Payment Gateways', Functions::get_plugin_slug()),
             __('Custom Payment Gateways', Functions::get_plugin_slug()),
-            'manage_options',
+            // Shop managers manage the payment methods, so they need this menu (the About page itself stays admin only).
+            'manage_woocommerce',
             Functions::get_plugin_slug(),
             // Never leave the top level page empty, WordPress shows "Cannot load ..." when it has no callback.
-            [$this, 'renderAboutPage'],
+            [$this, 'renderMenuPage'],
             Template::get_file_base64(Template::get_image_path('logo.svg'), "data:image/svg+xml;base64,"),
             59 // Right below WooCommerce
         );
@@ -204,6 +205,29 @@ class Admin extends BaseController
             'manage_options',
             Functions::get_plugin_slug("-about"),
             [$this, 'renderAboutPage'],
+        );
+    }
+
+    /**
+     * Render the top level menu page
+     *
+     * Administrators get the about page, everyone else with access gets a link to the payment methods.
+     *
+     * @return void
+     * @since 1.6.7
+     */
+    public function renderMenuPage(): void
+    {
+        if (current_user_can('manage_options')) {
+            $this->renderAboutPage();
+            return;
+        }
+
+        printf(
+            '<div class="wrap"><h1>%s</h1><p><a href="%s">%s</a></p></div>',
+            esc_html__('Custom Payment Gateways', Functions::get_plugin_slug()),
+            esc_url(add_query_arg(array('post_type' => Functions::gateway_slug()), admin_url('edit.php'))),
+            esc_html__('Payment Methods', Functions::get_plugin_slug())
         );
     }
 
