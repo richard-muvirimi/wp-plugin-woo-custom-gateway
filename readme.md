@@ -76,6 +76,18 @@ Custom payment gateway displayed to the customer highlighted inside the red rect
 
 ## Changelog
 
+**_ 1.6.7 _**
+
+- Security: Payment Methods can now only be created, edited and published by users who can manage WooCommerce. Previously Authors and Editors could publish a payment method that went live at checkout.
+- Security: Payment methods published by users who cannot manage WooCommerce are no longer shown at checkout. Please review your Payment Methods list and delete any you did not create.
+- Security: Endpoint pings now use safe remote requests (internal hosts are blocked) with a short timeout.
+- Security: Rating and analytics notices, and their AJAX actions, now require the manage_options capability.
+- Fixed the inverted success and failure notes when pinging endpoints, and made them translatable.
+- Fixed a possible error at block checkout when an invalid payment note was submitted.
+- Payment notes are limited to 1000 characters (filterable) and are no longer double escaped.
+- Fixed the payment method description not being clearable.
+- Fixed shop managers not being able to open the Payment Methods list, and the empty "Custom Payment Gateways" menu page.
+
 **_ 1.6.6 _**
 
 - Fixed block-based checkout.
