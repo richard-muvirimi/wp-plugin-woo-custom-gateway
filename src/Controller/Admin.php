@@ -43,15 +43,7 @@ class Admin extends BaseController
     public function payment_gateways(array $gateways): array
     {
 
-        $args = array(
-            'post_type' => Functions::gateway_slug(),
-            'fields' => 'ids',
-            'no_found_rows' => true,
-            'post_status' => 'publish',
-            'numberposts' => -1,
-        );
-
-        $posts = get_posts($args);
+        $posts = Functions::get_trusted_gateway_post_ids();
 
         foreach ($posts as $id) {
 
@@ -76,15 +68,7 @@ class Admin extends BaseController
             return;
         }
 
-        $args = array(
-            'post_type' => Functions::gateway_slug(),
-            'fields' => 'ids',
-            'no_found_rows' => true,
-            'post_status' => 'publish',
-            'numberposts' => -1,
-        );
-
-        $posts = get_posts($args);
+        $posts = Functions::get_trusted_gateway_post_ids();
 
         foreach ($posts as $id) {
             $payment_method_registry->register(new GatewayBlockSupport($id));
@@ -284,7 +268,18 @@ class Admin extends BaseController
                 'description' => Functions::gateway_slug(),
                 // 'has_archive' => true,
                 'exclude_from_search' => true,
-                // 'map_meta_cap' => true,
+                'map_meta_cap' => true,
+                // Payment methods are a shop management concern, restrict every capability to shop managers.
+                'capabilities' => array_fill_keys(
+                    array(
+                        'edit_post', 'read_post', 'delete_post',
+                        'edit_posts', 'edit_others_posts', 'delete_posts', 'delete_others_posts',
+                        'publish_posts', 'read_private_posts', 'create_posts',
+                        'delete_private_posts', 'delete_published_posts',
+                        'edit_private_posts', 'edit_published_posts',
+                    ),
+                    'manage_woocommerce'
+                ),
                 'hierarchical' => false,
                 'labels' => array(
                     'name' => __('Payment Methods', Functions::get_plugin_slug()),

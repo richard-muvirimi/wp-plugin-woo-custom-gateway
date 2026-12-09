@@ -143,6 +143,40 @@ class Functions
     }
 
     /**
+     * Get the ids of published payment method posts that may be turned into gateways.
+     *
+     * A post only counts if it was created by the system (author 0) or by a user who can manage
+     * WooCommerce. This stops payment methods published by lower privileged users, for example
+     * before the post type was restricted, from going live at checkout.
+     *
+     * @return int[]
+     * @since 1.6.7
+     */
+    public static function get_trusted_gateway_post_ids(): array
+    {
+        $posts = get_posts(
+            array(
+                'post_type' => self::gateway_slug(),
+                'no_found_rows' => true,
+                'post_status' => 'publish',
+                'numberposts' => -1,
+            )
+        );
+
+        $ids = array();
+
+        foreach ($posts as $post) {
+            $author = (int) $post->post_author;
+
+            if ($author === 0 || user_can($author, 'manage_woocommerce')) {
+                $ids[] = (int) $post->ID;
+            }
+        }
+
+        return $ids;
+    }
+
+    /**
      * Save payment note to order
      *
      * Sanitizes and adds payment proof/note as a customer-visible order note
