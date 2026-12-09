@@ -270,9 +270,10 @@ class Admin extends BaseController
                 'exclude_from_search' => true,
                 'map_meta_cap' => true,
                 // Payment methods are a shop management concern, restrict every capability to shop managers.
+                // The meta capabilities (edit_post, read_post, delete_post) must NOT be mapped here: core would then
+                // treat manage_woocommerce itself as a meta capability and deny it to everyone. map_meta_cap handles them.
                 'capabilities' => array_fill_keys(
                     array(
-                        'edit_post', 'read_post', 'delete_post',
                         'edit_posts', 'edit_others_posts', 'delete_posts', 'delete_others_posts',
                         'publish_posts', 'read_private_posts', 'create_posts',
                         'delete_private_posts', 'delete_published_posts',
