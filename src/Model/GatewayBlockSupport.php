@@ -114,7 +114,7 @@ class GatewayBlockSupport extends AbstractPaymentMethodType
         // Get the payment note from payment_data
         $field_name = Functions::get_payment_note_field_name($this->gateway->id);
         
-        if (isset($context->payment_data[$field_name]) && $context->order) {
+        if (isset($context->payment_data[$field_name]) && is_string($context->payment_data[$field_name]) && $context->order) {
             Functions::save_payment_note_to_order($context->order, $context->payment_data[$field_name]);
         }
     }
