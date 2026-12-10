@@ -78,7 +78,7 @@ Custom payment gateway displayed to the customer highlighted inside the red rect
 
 **_ 1.6.7 _**
 
-- Security: Payment Methods can now only be created, edited and published by users who can manage WooCommerce. Previously Authors and Editors could publish a payment method that went live at checkout.
+- Security: Payment Methods can now only be created, edited and published by users who can manage WooCommerce. Previously Authors and Editors could publish a payment method that went live at checkout. Reported by [kta1kri](https://github.com/kta1kri).
 - Security: Payment methods published by users who cannot manage WooCommerce are no longer shown at checkout. Please review your Payment Methods list and delete any you did not create.
 - Security: Endpoint pings now use safe remote requests (internal hosts are blocked) with a short timeout.
 - Security: Rating and analytics notices, and their AJAX actions, now require the manage_options capability.
