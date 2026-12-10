@@ -76,6 +76,10 @@ Custom payment gateway displayed to the customer highlighted inside the red rect
 
 ## Changelog
 
+**_ 1.6.8 _**
+
+- Credited [kta1kri](https://github.com/kta1kri) for reporting the security issue fixed in 1.6.7.
+
 **_ 1.6.7 _**
 
 - Security: Payment Methods can now only be created, edited and published by users who can manage WooCommerce. Previously Authors and Editors could publish a payment method that went live at checkout. Reported by [kta1kri](https://github.com/kta1kri).
